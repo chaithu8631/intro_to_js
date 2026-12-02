@@ -1,3 +1,11 @@
+const doubleNumber = function (number) {
+  return number * 2;
+};
+
+const uppercase = function (string) {
+  return string.toUpperCase();
+};
+
 const reduce = function (array, reducer, initVal) {
   let init = initVal;
 
@@ -18,8 +26,5 @@ const map = function (array, mapper) {
   );
 };
 
-const doubleNumber = function (x) {
-  return x * 2;
-};
-
 console.log(map([1, 2, 3], doubleNumber));
+console.log(map(["hello","apple","mango"], uppercase));
