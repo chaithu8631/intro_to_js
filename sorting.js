@@ -37,3 +37,4 @@ const onePas = (numbers) => {
 };
 
 console.log(bubbleSortNUmbers([5, 4, 3, 6, 2, 8, 1]));
+console.log(bubbleSortNUmbers(["banana","mango","cat","Mango"]));
