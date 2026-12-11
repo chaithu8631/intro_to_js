@@ -7,21 +7,24 @@ const swap = (...elements) => elements.reverse();
 
 const bubbleSortNUmbers = (numbers) => {
   let sorted = numbers;
-  for(let i = 0; i<numbers.length-1;i++){
-    sorted = onePass(sorted);
-  }
-  return sorted;
-};
-const onePass = (numbers) => {
-  const sorted = numbers;
-  for (let index = 0; index < sorted.length - 1; index++) {
-    if (sorted[index] > sorted[index + 1]) {
-      const buffer = sorted[index];
-      sorted[index] = sorted[index + 1];
-      sorted[index + 1] = buffer;
+  for (let i = 0; i < numbers.length; i++) {
+    if (onePass(sorted) === true) {
+      return sorted;
     }
   }
-  return numbers;
+};
+
+const onePass = (numbers) => {
+  let isSorted = true;
+  for (let index = 0; index < numbers.length - 1; index++) {
+    if (numbers[index] > numbers[index + 1]) {
+      isSorted = false;
+      const buffer = numbers[index];
+      numbers[index] = numbers[index + 1];
+      numbers[index + 1] = buffer;
+    }
+  }
+  return isSorted;
 };
 
 const onePas = (numbers) => {
@@ -33,5 +36,4 @@ const onePas = (numbers) => {
   }, sorted);
 };
 
-console.log(bubbleSortNUmbers([5,4,3,6,2,8,1]));
-
+console.log(bubbleSortNUmbers([5, 4, 3, 6, 2, 8, 1]));
