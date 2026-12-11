@@ -1,48 +1,35 @@
-const numbers = [5, 2];
+const isNumberOutOfOrder = (left, right) => left > right;
 
-numbers.reverse();
-
-console.log(numbers);
-const swap = (...elements) => elements.reverse();
-
-const bubbleSortWith = (numbers,order) => {
-  let sorted = numbers;
-  for (let i = 0; i < numbers.length; i++) {
-    if (onePass(sorted,order) === true) {
-      return sorted;
-    }
-  }
-};
-
-const isOutOfOrder = (left, right) => left > right;
-
-function adjustOrder(numbers, index) {
-  const buffer = numbers[index];
-  numbers[index] = numbers[index + 1];
-  numbers[index + 1] = buffer;
-  return numbers;
+function adjustOrder(array, index) {
+  const buffer = array[index];
+  array[index] = array[index + 1];
+  array[index + 1] = buffer;
+  return array;
 }
 
-const onePass = (numbers,order) => {
+const onePass = (array, order) => {
   let isSorted = true;
-  for (let index = 0; index < numbers.length - 1; index++) {
-    if (order(numbers[index], numbers[index + 1])) {
+  for (let index = 0; index < array.length - 1; index++) {
+    if (order(array[index], array[index + 1])) {
       isSorted = false;
-      adjustOrder(numbers, index);
+      adjustOrder(array, index);
     }
   }
   return isSorted;
 };
 
-const onePas = (numbers) => {
-  const sorted = [numbers.shift()];
-  return numbers.reduce((acc, value) => {
-    const lastElement = acc.pop();
-    const newOrder = lastElement < value ? [lastElement, value] : [value, lastElement];
-    return [...acc, ...newOrder];
-  }, sorted);
+const bubbleSortWith = (array, order) => {
+  let sorted = array;
+  for (let i = 0; i < array.length; i++) {
+    if (onePass(sorted, order)) {
+      return sorted;
+    }
+  }
 };
 
-console.log(bubbleSortWith([5, 4, 3, 6, 2, 8, 1],isOutOfOrder));
-console.log(bubbleSortWith(["banana", "mango", "cat", "Mango"],isOutOfOrder));
-
+console.log(bubbleSortWith([5, 2, 4, 1, 3], isNumberOutOfOrder));
+console.log(bubbleSortWith(["pear", "apple", "fig"], (left, right) => left > right));
+console.log(
+  bubbleSortWith(["pear", "apple", "fig", "banana"], (left, right) => left.length > right.length),
+);
+console.log(bubbleSortWith([5, 2, 4, 1, 3], (left, right) => left < right));
