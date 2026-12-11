@@ -20,11 +20,7 @@ const onePass = (array, order) => {
 
 const bubbleSortWith = (array, order) => {
   let sorted = array;
-  for (let i = 0; i < array.length; i++) {
-    if (onePass(sorted, order)) {
-      return sorted;
-    }
-  }
+  return onePass(sorted, order) ? bubbleSortWith(sorted, order) : sorted;
 };
 
 console.log(bubbleSortWith([5, 2, 4, 1, 3], isNumberOutOfOrder));
