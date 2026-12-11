@@ -5,6 +5,13 @@ numbers.reverse();
 console.log(numbers);
 const swap = (...elements) => elements.reverse();
 
+const bubbleSortNUmbers = (numbers) => {
+  let sorted = numbers;
+  for(let i = 0; i<numbers.length-1;i++){
+    sorted = onePass(sorted);
+  }
+  return sorted;
+};
 const onePass = (numbers) => {
   const sorted = numbers;
   for (let index = 0; index < sorted.length - 1; index++) {
@@ -17,7 +24,7 @@ const onePass = (numbers) => {
   return numbers;
 };
 
-const onePas = ([...numbers]) => {
+const onePas = (numbers) => {
   const sorted = [numbers.shift()];
   return numbers.reduce((acc, value) => {
     const lastElement = acc.pop();
@@ -26,10 +33,5 @@ const onePas = ([...numbers]) => {
   }, sorted);
 };
 
-const arr = [5,2,4,1];
-console.log(arr);
-console.log(onePas(arr));
-console.log(arr);
-console.log(onePass([5, 2, 4, 1]));
-console.log(onePass(onePass([5, 2, 4, 1])));
-console.log(onePass(onePass(onePass([5, 2, 4, 1]))));
+console.log(bubbleSortNUmbers([5,4,3,6,2,8,1]));
+
