@@ -1,12 +1,7 @@
-const difference = function (items, excludedItems) {
-  const absentItems = [];
-  for (const item of items) {
-    if (!excludedItems.includes(item)) {
-      absentItems.push(item);
-    }
-  }
-  return absentItems;
-};
+const difference = (items, excludedItems) =>
+  items.reduce((absent, item) => (excludedItems.includes(item) ? absent : [...absent, item]), []);
+
+console.log(difference([3, 1, 2, 1], [2, 3]));
 
 module.exports = {
   difference,
