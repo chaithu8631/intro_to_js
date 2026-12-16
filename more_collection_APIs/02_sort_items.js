@@ -1,10 +1,11 @@
-const asc = (selectValue, left, right) => selectValue(left) - selectValue(right);
-const desc = (selectValue, left, right) => selectValue(right) - selectValue(left);
+const orderBy = (items, selectValue, direction) =>
+  items.toSorted((left, right) =>
+    direction === "asc"
+      ? selectValue(left) - selectValue(right)
+      : selectValue(right) - selectValue(left),
+  );
 
-const orderBy = function (items, selectValue, direction) {
-  const orders = { asc, desc };
-  return items.toSorted((left, right) => orders[direction](selectValue, left, right));
-};
+console.log(orderBy(["ant", "elephant", "cat"], (word) => word.length, "desc"));
 
 module.exports = {
   orderBy,
