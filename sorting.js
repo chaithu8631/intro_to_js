@@ -47,3 +47,35 @@ console.log(bubbleSort([5, 2, 4, 1, 3], (left, right) => right - left));
 console.log(bubbleSort(["pear", "apple", "fig", "banana"], byText));
 console.log(bubbleSort(["pear", "apple", "fig", "banana"], byLength));
 console.log(bubbleSort(people, (left, right) => left.age - right.age));
+
+const counted = () => {
+  const compare = (left, right) => {
+    compare.calls++;
+    return left - right;
+  };
+
+  compare.calls = 0;
+  return compare;
+};
+const scrambled = [];
+const ascending = [];
+
+for (let index = 0; index < 10; index++) {
+  scrambled.push((index * 7919) % 1009);
+  ascending.push(index);
+}
+
+const datasets = [
+  ["scrambled", scrambled],
+  ["already sorted", ascending],
+];
+
+for (const [label, data] of datasets) {
+  const forBubble = counted();
+  bubbleSort(data, forBubble);
+
+  const forBuiltIn = counted();
+  data.toSorted(forBuiltIn);
+
+  console.log(label, "bubble:", forBubble.calls, "built-in:", forBuiltIn.calls);
+}
