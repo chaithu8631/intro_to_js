@@ -7,7 +7,6 @@ const partitionBy = (items, selectKey) =>
     }
     return groups;
   }, []);
-console.log(partitionBy([1, 3, 2, 4, 5], (n) => n % 2));
 
 module.exports = {
   partitionBy,

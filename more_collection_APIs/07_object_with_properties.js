@@ -8,4 +8,7 @@ const pick = (object, keys) => {
       return newObject;
     }, {});
 };
-console.log(pick({ name: "Asha", score: 0, team: "Blue" }, ["name", "score", "city"]));
+
+module.exports = {
+  pick,
+};

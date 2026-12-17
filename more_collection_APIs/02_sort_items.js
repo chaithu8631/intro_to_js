@@ -5,8 +5,6 @@ const orderBy = (items, selectValue, direction) =>
       : selectValue(right) - selectValue(left),
   );
 
-console.log(orderBy(["ant", "elephant", "cat"], (word) => word.length, "desc"));
-
 module.exports = {
   orderBy,
 };

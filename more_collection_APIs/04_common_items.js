@@ -5,4 +5,6 @@ const intersection = (firstItems, secondItems) =>
     [],
   );
 
-console.log(intersection([3, 1, 3, 2], [2, 3, 4]));
+module.exports = {
+  intersection,
+};
