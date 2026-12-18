@@ -12,4 +12,16 @@ const isPrime = (number) => {
   return true;
 };
 
-module.exports = { isPrime };
+const fibonacci = (count) => {
+  const terms = [0, 1];
+
+  while (terms.length < count) {
+    const last = terms[terms.length - 1];
+    const secondLast = terms[terms.length - 2];
+    terms.push(last + secondLast);
+  }
+
+  return terms.slice(0, count);
+};
+
+module.exports = { isPrime, fibonacci };
